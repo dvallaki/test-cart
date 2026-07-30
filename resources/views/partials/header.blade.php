@@ -53,6 +53,7 @@
             <a href="{{ route('products.index') }}" class="transition-colors hover:text-stone-900">Shop</a>
             <a href="{{ route('pages.contact') }}" class="transition-colors hover:text-stone-900">Contact Us</a>
             <a href="{{ route('pages.sell-with-us') }}" class="transition-colors hover:text-stone-900">Sell With Us</a>
+            <a href="{{ route('recommendations.show') }}" class="transition-colors hover:text-stone-900">Recommendations</a>
         </nav>
 
         <div class="flex items-center gap-2 sm:gap-4">

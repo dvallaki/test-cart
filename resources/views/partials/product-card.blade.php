@@ -1,12 +1,14 @@
 <div class="group overflow-hidden rounded-2xl border border-stone-200 bg-white transition hover:-translate-y-0.5 hover:shadow-lg">
     <div class="relative aspect-square overflow-hidden bg-gradient-to-br {{ $product['color'] }}">
-        <img
-            src="{{ \App\Support\Catalog::photo($product, 480, 480) }}"
-            alt="{{ $product['name'] }}"
-            loading="lazy"
-            class="absolute inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-105"
-            onerror="this.style.display='none'"
-        >
+        <a href="{{ route('products.show', \Illuminate\Support\Str::slug($product['name'])) }}">
+            <img
+                src="{{ \App\Support\Catalog::photo($product, 480, 480) }}"
+                alt="{{ $product['name'] }}"
+                loading="lazy"
+                class="absolute inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                onerror="this.style.display='none'"
+            >
+        </a>
 
         @if ($product['badge'])
             <span @class([
@@ -44,7 +46,9 @@
             <p class="text-[11px] font-medium uppercase tracking-wide text-stone-400">{{ $product['category'] }}</p>
         @endif
 
-        <h3 class="truncate text-sm font-medium text-stone-900">{{ $product['name'] }}</h3>
+        <a href="{{ route('products.show', \Illuminate\Support\Str::slug($product['name'])) }}" class="block truncate text-sm font-medium text-stone-900 transition hover:text-stone-600">
+            {{ $product['name'] }}
+        </a>
 
         <div class="mt-1 flex items-center gap-1 text-amber-500">
             <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 20 20"><path d="M10 15.27L16.18 19l-1.64-7.03L20 7.24l-7.19-.61L10 0 7.19 6.63 0 7.24l5.46 4.73L3.82 19z"/></svg>

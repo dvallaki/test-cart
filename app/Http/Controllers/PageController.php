@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Product;
 use App\Support\Catalog;
+use App\Support\OllamaWarmup;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -72,6 +74,25 @@ class PageController extends Controller
             'activeAvailability' => $activeAvailability,
             'activePrice' => $activePrice,
             'sort' => $sort,
+        ]);
+    }
+
+    public function product(Product $product): View
+    {
+        $related = Product::query()
+            ->where('category_slug', $product->category_slug)
+            ->where('id', '!=', $product->id)
+            ->inRandomOrder()
+            ->limit(4)
+            ->get();
+
+        // Warm the model as soon as the page loads — the AI recommendations panel fetches in the
+        // background after render, so this gives the cold load a head start before it's needed.
+        OllamaWarmup::dispatch();
+
+        return view('products.show', [
+            'product' => $product,
+            'related' => $related,
         ]);
     }
 

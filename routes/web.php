@@ -1,11 +1,15 @@
 <?php
 
 use App\Http\Controllers\PageController;
+use App\Http\Controllers\RecommendationController;
+use App\Http\Controllers\SupportChatController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PageController::class, 'home'])->name('home');
 
 Route::get('/products', [PageController::class, 'products'])->name('products.index');
+Route::get('/products/{product:slug}', [PageController::class, 'product'])->name('products.show');
+Route::get('/products/{product:slug}/recommendations', [RecommendationController::class, 'forProduct'])->name('products.recommendations');
 
 Route::get('/categories', [PageController::class, 'categories'])->name('categories.index');
 Route::get('/category/{category}', [PageController::class, 'category'])->name('category.show');
@@ -17,6 +21,12 @@ Route::get('/shipping', [PageController::class, 'shipping'])->name('pages.shippi
 Route::get('/returns', [PageController::class, 'returns'])->name('pages.returns');
 Route::get('/track-order', [PageController::class, 'trackOrder'])->name('pages.track-order');
 Route::get('/contact', [PageController::class, 'contact'])->name('pages.contact');
+
+Route::post('/support/chat', [SupportChatController::class, 'send'])->name('support.chat.send');
+Route::post('/support/chat/warm', [SupportChatController::class, 'warm'])->name('support.chat.warm');
+
+Route::get('/tools/recommendations', [RecommendationController::class, 'show'])->name('recommendations.show');
+Route::post('/tools/recommendations', [RecommendationController::class, 'recommend'])->name('recommendations.recommend');
 Route::get('/sell-with-us', [PageController::class, 'sellWithUs'])->name('pages.sell-with-us');
 Route::get('/careers', [PageController::class, 'careers'])->name('pages.careers');
 Route::get('/press', [PageController::class, 'press'])->name('pages.press');

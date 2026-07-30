@@ -1,12 +1,14 @@
 <div class="group">
     <div class="relative aspect-square overflow-hidden rounded-lg border border-stone-200 bg-white">
-        <img
-            src="{{ \App\Support\Catalog::photo($product, 480, 480) }}"
-            alt="{{ $product['name'] }}"
-            loading="lazy"
-            class="h-full w-full object-contain p-6 transition duration-300 group-hover:scale-105"
-            onerror="this.style.display='none'"
-        >
+        <a href="{{ route('products.show', \Illuminate\Support\Str::slug($product['name'])) }}">
+            <img
+                src="{{ \App\Support\Catalog::photo($product, 480, 480) }}"
+                alt="{{ $product['name'] }}"
+                loading="lazy"
+                class="h-full w-full object-contain p-6 transition duration-300 group-hover:scale-105"
+                onerror="this.style.display='none'"
+            >
+        </a>
 
         @if ($product['badge'])
             <span @class([
@@ -46,7 +48,7 @@
             <p class="text-[11px] font-medium uppercase tracking-wide text-stone-400">{{ $product['category'] }}</p>
         @endif
 
-        <a href="#" class="mt-1 block truncate text-sm font-medium text-stone-900 transition hover:text-stone-600">
+        <a href="{{ route('products.show', \Illuminate\Support\Str::slug($product['name'])) }}" class="mt-1 block truncate text-sm font-medium text-stone-900 transition hover:text-stone-600">
             {{ $product['name'] }}
         </a>
 

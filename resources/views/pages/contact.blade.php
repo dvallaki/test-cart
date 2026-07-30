@@ -76,6 +76,12 @@
                     <h2 class="text-sm font-semibold uppercase tracking-wide text-stone-400">Hours</h2>
                     <p class="mt-2 text-sm text-stone-700">Mon&ndash;Fri, 9am&ndash;6pm PT</p>
                 </div>
+                <div>
+                    <h2 class="text-sm font-semibold uppercase tracking-wide text-stone-400">Need a quick answer?</h2>
+                    <button type="button" data-support-chat-open class="mt-2 inline-flex items-center text-sm font-medium text-stone-900 underline underline-offset-2 hover:text-stone-600">
+                        Chat with support &rarr;
+                    </button>
+                </div>
             </div>
         </div>
     </main>

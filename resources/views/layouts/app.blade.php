@@ -16,5 +16,7 @@
         @yield('content')
 
         @include('partials.footer')
+
+        @include('partials.support-chat-widget')
     </body>
 </html>
